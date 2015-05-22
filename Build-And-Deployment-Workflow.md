@@ -1,4 +1,4 @@
-GWP uses [Phing](https://github.com/phingofficial/phing) as its build system , and you are completely free to use or not. but it is Recommended. cause it will help automate the whole process from building your theme to deploying you app in staging or production servers.
+GWP uses [Phing](https://github.com/phingofficial/phing) as its build system , and you are completely free to use it or not. but it is Recommended. cause it will help you automate the whole process from building your theme to deploying you app in staging or production servers.
 
 ## Available Phing Targets 
 
@@ -38,7 +38,7 @@ Total time: 6.2761 seconds
 ```
 ## Understand Build Workflow 
 
-> The default workflow expect you are using Git to version your project and (ftp/sftp/ftps) for deployment .
+> The default workflow expect you are using Git to version your app and (ftp/sftp/ftps) for deployment .
 
 ### Properties File
 
@@ -73,8 +73,44 @@ The previous command will run the following steps in order :
 
 Now , you have clean build in the `dist/deploy` dir
 
-**Package App**
+###Packaging App
 
 If you want to package you app in zip file , you can replace the build command with following one : 
 
+`bin/phing gwp:package -D env=staging -D version=master` 
 
+> You can control which files to exclude from package using patterns in the `build/excludes/archive.txt` file
+
+### Deploying App
+
+GWP , comes with only one way for deploying using the [dg/ftp-deployment](https://github.com/dg/ftp-deployment).
+
+> **FTP Deployment** : tool for automated deployment of web applications to an FTP server(ftp,sftp,ftps) , which will upload only changed files.
+
+In order to deploy your build from `dist/deploy` folder to your server , you need to follow these two steps :
+
+1. Create the deployment config file in your app root : `{ENV_NAME}-deploy.ini`
+the content of this file , will contains your ftp credential. 
+
+2. run the following command to build and deploy : 
+
+`bin/phing gwp:ftp-deploy -D env=staging -D version=master` 
+
+**How is `{ENV_NAME}-deploy.ini` looks like ?**
+```ini
+
+[Staging Deploy] 
+; remote FTP server
+remote = ftp://user:secretpassword@ftp.example.com/directory
+; you can use ftps:// or sftp:// protocols (sftp requires SSH2 extension)
+
+; FTP passive mode
+passivemode = yes
+
+; local path (optional)
+local = ./dist/deploy
+
+; files to preprocess (defaults to *.js *.css)
+preprocess = no
+
+```
