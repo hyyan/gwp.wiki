@@ -67,7 +67,7 @@ The previous command will run the following steps in order :
 1. `gwp:clean` : will clean the `.build` dir , which contains fetched repo content
 2. `gwp:fetch` : Will fetch your app with given version from Git repo into `.build` dir 
 3. `gwp:composer` : Will install app dependencies using composer
-4. `gwp:copy` : copy app required files from `.build` into `dist/deploy` dir using patterns file placed in the `build/excludes/copy.txt'
+4. `gwp:copy` : copy app required files from `.build` into `dist/deploy` dir using patterns file placed in the `build/excludes/copy.txt`
 5. `gwp:env` : copy the write `.env.ENV_NAME` file into `dist/deploy` folder
 5. `gwp:apache-htaccess` : generate the correct .htaccess file for current environment
 
