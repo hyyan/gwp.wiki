@@ -71,6 +71,6 @@ return array(
 
 Some WordPress configurations are the same whatever environment you're using, like the authentication salts,...
 
-Common configuration can be found into the shared.php file stored in the config directory.
+Common configuration can be found into the `shared.php` file stored in the config directory.
 
-In order to define shared configuration, you can edit this shared.php file. Fill in default configuration or add custom ones.
+In order to define shared configuration, you can edit this `shared.php` file. Fill in default configuration or add custom ones.
