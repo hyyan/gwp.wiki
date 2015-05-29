@@ -38,7 +38,7 @@ Total time: 6.2761 seconds
 ```
 ## Understand Build Workflow 
 
-> The default workflow expect you are using Git to version your app and (ftp/sftp/ftps) for deployment .
+> The default workflow expects you are using Git to version your app and (ftp/sftp/ftps) for deployment .
 
 ### Properties File
 
