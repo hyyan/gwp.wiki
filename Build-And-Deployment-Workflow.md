@@ -60,7 +60,7 @@ composer.path = C:/ProgramData/Composer/bin/composer.phar
 
 After setting up the correct build properties , you can run the following command to build your project : 
 
-`bin/phing gwp:build -D env=staging -D version=master`
+`bin/phing build -D env=staging -D version=master`
 
 The previous command will run the following steps in order :
 
@@ -77,7 +77,7 @@ Now , you have clean build in the `dist/deploy` dir
 
 If you want to package you app in zip file , you can replace the build command with following one : 
 
-`bin/phing gwp:package -D env=staging -D version=master` 
+`bin/phing package -D env=staging -D version=master` 
 
 > You can control which files to exclude from package using patterns in the `build/excludes/archive.txt` file
 
@@ -94,7 +94,7 @@ the content of this file , will contains your ftp credential.
 
 2. run the following command to build and deploy : 
 
-`bin/phing gwp:ftp-deploy -D env=staging -D version=master` 
+`bin/phing ftp-deploy -D env=staging -D version=master` 
 
 **How is `{ENV_NAME}-deploy.ini` looks like ?**
 ```ini
